@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Babe 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(135deg,#ffd1dc,#ffe6f0);
+    overflow:hidden;
+    font-family:cursive;
+}
+
+/* COMMON PAGE STYLE */
+.page{
+    position:absolute;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.hidden{
+    display:none;
+}
+
+/* -------------------- */
+/* PAGE 1 - Birthday */
+/* -------------------- */
+.birthday{
+    font-size:65px;
+    color:#ff4d88;
+    font-weight:bold;
+    text-shadow:0 0 20px #ffb6c1;
+    animation:glow 2s infinite alternate;
+    z-index:3;
+    text-align:center;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #ff99cc;}
+    to{ text-shadow:0 0 30px #ff3399;}
+}
+
+.boy{
+    margin-top:120px;
+    z-index:2;
+}
+
+.boy img{
+    width:350px;
+}
+
+.flame{
+    position:absolute;
+    width:12px;
+    height:20px;
+    background:orange;
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    animation:flicker 0.2s infinite alternate;
+    box-shadow:0 0 20px orange;
+}
+
+@keyframes flicker{
+    from{transform:scale(1);}
+    to{transform:scale(1.2) rotate(5deg);}
+}
+
+.heart{
+    position:absolute;
+    color:#ff4d88;
+    font-size:20px;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-400px);opacity:0;}
+}
+
+.next{
+    margin-top:30px;
+    background:#ff4d88;
+    color:white;
+    padding:12px 28px;
+    border-radius:30px;
+    border:none;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.next:hover{
+    background:#ff1a66;
+}
+
+/* -------------------- */
+/* PAGE 2 - Envelope */
+/* -------------------- */
+.envelope{
+    width:320px;
+    height:210px;
+    background:#ff4d88;
+    position:relative;
+    cursor:pointer;
+    border-radius:12px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.25);
+}
+
+.envelope::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    border-left:160px solid transparent;
+    border-right:160px solid transparent;
+    border-bottom:110px solid #ff99bb;
+    transform-origin:top;
+    transition:1.5s;
+}
+
+.envelope.open::before{
+    transform:rotateX(180deg);
+}
+
+.letter{
+    position:absolute;
+    top:100%;
+    left:50%;
+    transform:translate(-50%,0);
+    width:280px;
+    height:220px;
+    background:white;
+    border-radius:10px;
+    text-align:center;
+    padding:20px;
+    font-size:18px;
+    color:#ff4d88;
+    opacity:0;
+    transition:1.2s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    overflow-y:auto;
+}
+
+/* Scrollbar styling */
+.letter::-webkit-scrollbar{
+    width:6px;
+}
+.letter::-webkit-scrollbar-thumb{
+    background:#ff99bb;
+    border-radius:10px;
+}
+
+.envelope.open .letter{
+    top:-220px;
+    opacity:1;
+}
+
+/* Mini hearts */
+.mini-heart{
+    position:absolute;
+    font-size:16px;
+    animation:floatUp 6s linear forwards;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* -------------------- */
+/* PAGE 3 - Video */
+/* -------------------- */
+.video-box{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    color:#ff4d88;
+}
+
+.romantic-video{
+    width:400px;
+    max-width:90%;
+    border-radius:12px;
+    margin-top:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.video-box button{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    background:#ff4d88;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.video-box button:hover{
+    background:#ff1a66;
+}
+</style>
+</head>
+
+<body>
+
+<!-- -------------------- -->
+<!-- PAGE 1 - Birthday -->
+<!-- -------------------- -->
+<div class="page" id="page1">
+    <div class="birthday">HAPPY BIRTHDAY BABE 💖</div>
+
+    <div class="boy">
+        <img src="boy.png" alt="boy">
+    </div>
+
+    <div class="flame"></div>
+
+    <button class="next" onclick="goToPage('page2')">Next 💕</button>
+</div>
+
+<!-- -------------------- -->
+<!-- PAGE 2 - Envelope -->
+<!-- -------------------- -->
+<div class="page hidden" id="page2">
+
+    <audio id="openSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8bce5c5f4.mp3?filename=romantic-114305.mp3"></audio>
+
+    <div class="envelope" onclick="openLetter()">
+        <div class="letter">
+            💖 Happy Birthday mero mutu 💖 <br><br>
+            Congratulations on becoming an adult 🤍
+No more teenage days now.
+I hope our bond will always stay like this every year and grow stronger with more love and understanding😘.
+I am forever grateful to have a partner like you in my life🙈.
+I really love you so much😘😘.
+Thank you for being not only my partner but also my best friend. 🫶
+I know this year i have hurt you so much please forgive me. 
+<br><br>
+Hamro sabandha sadhai yestai vairakhos paxi budo hunjel samma ni hajur ko hath samatera happy birthday babe vanna pam.
+I know we are far but only from distance. Arko year chai hajur ko birthday sangai celebrate garnu pam. Thankyou for doing my assignment, all my projects.🤣
+Aba palo blessings ko hai
+Ma sanga neu alik kam khojnu😒. Maile vaneko ekaital surumai manne kei vau nakhae. Ris chai nak ko tuppi mai xa ajhae tesari nai dher risayo vane nak jharla so please ris chai alik kam garnu. Tesari nai sabai exam ma top gardai janu hola. Alik afnu schedule banaunu hola ani malai dher kich kich garne haina sanu sanu kura ma😗😗
+Aru ta k vannu kei vannai aayena 🤣
+hajur ko tyo kapal ra shoes lai chai ekdam dherai miss gariraxu     <br><br>
+
+    Iloveyou more than i could even express. Koshi clz le diyeko euta priceless gift hou timi. Timi sanga sadhai yesari nai bajdai hasdai risaudai afnu jindagi bitauna pam
+    Happpy birthday mero badarey. Sorry dhilo wish ko lagi aba 3gate lai nai 1gate jsto banayera hajur ko birthday delebrate garum. aba k garxa yestai dumb gf pako xau hehe😗😁
+    birthday ko din dinvari happy birthday vanera wakka lauxu vanera sochya thiye k garnu pura vayena.
+    happy birthday mero kanxooooo
+    missing you badly 💫💗<br><br>
+<button onclick="goToPage('page3')">Watch Surprise 🎥</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- -------------------- -->
+<!-- PAGE 3 - Video -->
+<!-- -------------------- -->
+<div class="page hidden" id="page3">
+    <div class="video-box">
+        <h2>🎥 A Special Video For You 💖</h2>
+
+        <video controls autoplay class="romantic-video">
+            <source src="love.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <br>
+        <button onclick="goToPage('page2')">Back 💌</button>
+    </div>
+</div>
+
+<script>
+/* -------------------- */
+/* PAGE NAVIGATION */
+/* -------------------- */
+function goToPage(pageId){
+    document.querySelectorAll(".page").forEach(page=>{
+        page.classList.add("hidden");
+    });
+    document.getElementById(pageId).classList.remove("hidden");
+}
+
+/* -------------------- */
+/* ENVELOPE OPEN + MINI HEARTS */
+/* -------------------- */
+let opened=false;
+function openLetter(){
+    const env=document.querySelector(".envelope");
+    if(opened) return;
+    opened=true;
+
+    env.classList.add("open");
+    document.getElementById("openSound").play();
+
+    startMiniHearts();
+}
+
+function startMiniHearts(){
+    setInterval(()=>{
+        for(let i=0;i<5;i++){
+            const heart=document.createElement("div");
+            heart.classList.add("mini-heart");
+            const hearts=["💖","💗","💘","💝","💕"];
+            heart.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+
+            heart.style.left=Math.random()*100+"vw";
+            heart.style.top="100vh";
+            heart.style.fontSize=(14+Math.random()*10)+"px";
+
+            document.body.appendChild(heart);
+            setTimeout(()=>heart.remove(),6000);
+        }
+    },600);
+}
+
+/* -------------------- */
+/* BIRTHDAY PAGE MINI HEARTS */
+/* -------------------- */
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(10+Math.random()*20)+"px";
+    heart.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,200);
+</script>
+
+</body>
+</html>
